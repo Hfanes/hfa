@@ -7,6 +7,10 @@ import ExpansionFill, {
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navItems, scrollToSection } from "./navItems";
+import useActiveSection from "./useActiveSection";
+
+// "/" -> "/" (the hero), "/#about" -> "about"
+const sectionIds = navItems.map((item) => item.href.replace("/#", ""));
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -14,6 +18,7 @@ export default function Navbar() {
   const [expansionStates, setExpansionStates] = useState({});
   const [navbarExpanded, setNavbarExpanded] = useState(false);
   const [navbarCollapsedAtTop, setNavbarCollapsedAtTop] = useState(false);
+  const activeSection = useActiveSection(sectionIds, pathname === "/");
 
   useEffect(() => {
     const handleScroll = () => {
@@ -87,6 +92,9 @@ export default function Navbar() {
       <ul className="flex flex-col space-y-3 items-end">
         {navItems.map((item, index) => {
           const fill = expansionStates[index];
+          // The section on screen keeps its label even when the navbar is collapsed.
+          const isCurrent = activeSection === sectionIds[index];
+          const isExpanded = shouldBeExpanded || isCurrent;
 
           return (
             <li key={item.label} className="relative self-end">
@@ -97,12 +105,13 @@ export default function Navbar() {
                 className={`
                     relative flex items-center justify-center overflow-hidden
                     transition-[width,height,padding,transform] duration-500 ease-out cursor-none
-                    ${shouldBeExpanded ? "px-6" : ""}
+                    ${isExpanded ? "px-6" : ""}
                     ${item.color}
                     transform hover:scale-110
                   `}
+                aria-current={isCurrent ? "location" : undefined}
                 style={{
-                  width: shouldBeExpanded
+                  width: isExpanded
                     ? `${Math.max(item.label.length * 10 + 16, 80)}px`
                     : "42px",
                   height: "42px",
@@ -123,7 +132,7 @@ export default function Navbar() {
                     screen readers; when collapsed it is only hidden visually (sr-only). */}
                 <span
                   className={
-                    shouldBeExpanded
+                    isExpanded
                       ? `font-bold text-lg whitespace-nowrap relative z-10 transition-colors duration-300 ${
                           // On top of the fill the text takes the page background
                           // colour, so it stays readable in both themes.
