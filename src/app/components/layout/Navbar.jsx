@@ -1,7 +1,9 @@
 "use client";
 
 import { useState, useCallback, useEffect } from "react";
-import ExpansionFill from "@/components/ui/ExpansionFill";
+import ExpansionFill, {
+  getRelativePosition,
+} from "@/components/ui/ExpansionFill";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navItems, scrollToSection } from "./navItems";
@@ -33,68 +35,30 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Mouse position relative to a nav item (for animation origin).
-  const getRelativePosition = useCallback((element, clientX, clientY) => {
-    const rect = element.getBoundingClientRect();
-    const relativeX = (clientX - rect.left) / rect.width;
-    const relativeY = (clientY - rect.top) / rect.height;
-    return {
-      relativeX: Math.max(0, Math.min(1, relativeX)),
-      relativeY: Math.max(0, Math.min(1, relativeY)),
-    };
-  }, []);
-
+  // Each link has its own fill: { isActive, x, y }, keyed by index.
   const handleMouseEnter = useCallback(
     (index, event) => {
-      const element = event.currentTarget;
-      const { relativeX, relativeY } = getRelativePosition(
-        element,
-        event.clientX,
-        event.clientY,
-      );
-
       // If navbar is collapsed and not yet expanded, expand it first
       if (isScrolled && !navbarExpanded) {
         setNavbarExpanded(true);
       }
 
+      const origin = getRelativePosition(event);
       setExpansionStates((prev) => ({
         ...prev,
-        [index]: {
-          isActive: true,
-          originX: relativeX,
-          originY: relativeY,
-          scale: 1,
-          isExpanding: false,
-        },
+        [index]: { isActive: true, ...origin },
       }));
     },
-    [getRelativePosition, isScrolled, navbarExpanded],
+    [isScrolled, navbarExpanded],
   );
 
-  const handleMouseLeave = useCallback(
-    (index, event) => {
-      const element = event.currentTarget;
-      const { relativeX, relativeY } = getRelativePosition(
-        element,
-        event.clientX,
-        event.clientY,
-      );
-
-      setExpansionStates((prev) => ({
-        ...prev,
-        [index]: {
-          ...prev[index],
-          exitX: relativeX,
-          exitY: relativeY,
-          isActive: false,
-          isContracting: true,
-          scale: 0,
-        },
-      }));
-    },
-    [getRelativePosition],
-  );
+  const handleMouseLeave = useCallback((index, event) => {
+    const origin = getRelativePosition(event);
+    setExpansionStates((prev) => ({
+      ...prev,
+      [index]: { isActive: false, ...origin },
+    }));
+  }, []);
 
   const handleNavbarMouseEnter = useCallback(() => {
     if (!isScrolled && navbarCollapsedAtTop) {
@@ -122,17 +86,7 @@ export default function Navbar() {
     >
       <ul className="flex flex-col space-y-3 items-end">
         {navItems.map((item, index) => {
-          const expansionState = expansionStates[index];
-          const isActive = expansionState?.isActive || false;
-          const scale = expansionState?.scale || 0;
-          const isContracting = expansionState?.isContracting || false;
-
-          const currentOriginX = isContracting
-            ? (expansionState?.exitX ?? expansionState?.originX ?? 0.5)
-            : (expansionState?.originX ?? 0.5);
-          const currentOriginY = isContracting
-            ? (expansionState?.exitY ?? expansionState?.originY ?? 0.5)
-            : (expansionState?.originY ?? 0.5);
+          const fill = expansionStates[index];
 
           return (
             <li key={item.label} className="relative self-end">
@@ -156,13 +110,13 @@ export default function Navbar() {
                 onMouseEnter={(e) => handleMouseEnter(index, e)}
                 onMouseLeave={(e) => handleMouseLeave(index, e)}
               >
-                {/* Black expansion fill */}
+                {/* Fill in the theme text colour, same as the cursor square:
+                    dark on the light theme, light on the dark theme. */}
                 <ExpansionFill
-                  isActive={isActive}
-                  scale={scale}
-                  originX={currentOriginX}
-                  originY={currentOriginY}
-                  fillColor="bg-black"
+                  isActive={fill?.isActive ?? false}
+                  originX={fill?.x ?? 0.5}
+                  originY={fill?.y ?? 0.5}
+                  fillColor="bg-whitetheme"
                 />
 
                 {/* The label is always in the HTML so the link keeps its name for
@@ -170,7 +124,11 @@ export default function Navbar() {
                 <span
                   className={
                     shouldBeExpanded
-                      ? "text-white font-bold text-lg whitespace-nowrap relative z-10"
+                      ? `font-bold text-lg whitespace-nowrap relative z-10 transition-colors duration-300 ${
+                          // On top of the fill the text takes the page background
+                          // colour, so it stays readable in both themes.
+                          fill?.isActive ? "text-blacktheme" : "text-white"
+                        }`
                       : "sr-only"
                   }
                 >
