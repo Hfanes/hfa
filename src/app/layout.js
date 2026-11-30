@@ -3,6 +3,7 @@ import MobileNavbar from "@/components/layout/MobileNavbar";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/sections/Footer";
 import JsonLd from "@/components/seo/JsonLd";
+import CommandPalette from "@/components/ui/CommandPalette";
 import CustomCursor from "@/components/ui/CustomCursor";
 import ScrollToTopButton from "@/components/ui/ScrollToTopButton";
 import { Analytics } from "@vercel/analytics/next";
@@ -107,6 +108,7 @@ export default function RootLayout({ children }) {
       <body className={jetbrainsMono.variable}>
         <ThemeProvider>
           <CustomCursor />
+          <CommandPalette />
           <MobileNavbar />
           <div className="hidden lg:block">
             <Navbar />

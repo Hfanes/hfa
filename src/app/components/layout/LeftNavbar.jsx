@@ -6,6 +6,7 @@ import { IoMdMail } from "react-icons/io";
 import React from "react";
 import ThemeToggle from "../ui/ThemeToggle";
 import { EMAIL_HREF } from "@/constants/index";
+import { OPEN_EVENT } from "../ui/CommandPalette";
 
 export default function LeftNavbar({ variant = "desktop" }) {
   const isMobile = variant === "mobile";
@@ -52,6 +53,17 @@ export default function LeftNavbar({ variant = "desktop" }) {
         >
           <IoMdMail size={24} />
         </a>
+        {/* Keyboard users open it with ⌘K / Ctrl K; this button shows it exists. */}
+        {!isMobile && (
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}
+            aria-label="Open command palette"
+            className="cursor-pointer border-2 border-current px-1 text-xs transition-transform duration-300 hover:scale-110"
+          >
+            ⌘K
+          </button>
+        )}
       </div>
     </nav>
   );
