@@ -21,7 +21,7 @@ export default function Hero() {
           <RotatingGreeting />
         </h1>
         <h2 className="text-xl sm:text-2xl md:text-3xl xl:text-4xl mt-[-20px]">
-          I'm Hugo
+          I&apos;m Hugo
         </h2>
         <p className="text-lg sm:text-xl md:text-2xl text-center max-w-2xl">
           Full-Stack Developer passionate about creating products and bringing

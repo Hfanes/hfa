@@ -94,9 +94,25 @@ export const metadata = {
   },
 };
 
+// Runs before the first paint so the page never flashes the wrong theme.
+// Uses the saved choice if there is one, otherwise the operating system setting.
+const themeScript = `(function () {
+  try {
+    var saved = localStorage.getItem("theme");
+    var isDark = saved
+      ? saved === "dark"
+      : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.classList.toggle("dark", isDark);
+  } catch (e) {}
+})();`;
+
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="dark">
+    // suppressHydrationWarning: the script above changes the class before React loads.
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className={`${jetbrainsMono.variable} ${vt323.variable} `}>
         <ThemeProvider>
           <CustomCursor />

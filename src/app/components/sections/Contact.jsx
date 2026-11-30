@@ -9,9 +9,9 @@ export default function Contact() {
             <h3 className="text-lg sm:text-xl font-bold">Keep In Touch.</h3>
             <div className="font-lg">
               If you want to know more about me, have a question, or just want
-              to say hello, don't hesitate to contact me. I'll get back to you
+              to say hello, don&apos;t hesitate to contact me. I&apos;ll get back to you
               as soon as possible.
-              <span className="text-accentYellow font-bold"> Let's talk!</span>
+              <span className="text-accentYellow font-bold"> Let&apos;s talk!</span>
             </div>
           </div>
         </div>
