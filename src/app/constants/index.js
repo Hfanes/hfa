@@ -77,7 +77,7 @@ export const myProjects = [
   },
   {
     title: "Tasks App",
-    desc: "Tasks App is a full-stack personal project designed to create taks lists and tasks.",
+    desc: "Tasks App is a full-stack personal project designed to create task lists and tasks.",
     website: "",
     github: "https://github.com/Hfanes/java-tasks",
     logo: "",

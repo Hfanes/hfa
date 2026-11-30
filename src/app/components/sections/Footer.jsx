@@ -8,7 +8,7 @@ export default function Footer() {
   const date = new Date();
   const year = date.getFullYear();
   return (
-    <section className="sm:px-10 px-5 mt-12 mb-4 text-center mx-auto flex flex-col items-center gap-4 space-y-4 text-lg">
+    <footer className="sm:px-10 px-5 mt-12 mb-4 text-center mx-auto flex flex-col items-center gap-4 space-y-4 text-lg">
       <hr className="h-1 w-full"></hr>
       <div className="flex flex-col md:flex-row items-center gap-4 default-cursor">
         <a
@@ -55,6 +55,6 @@ export default function Footer() {
         <span className="text-accentYellow font-bold ">hfa</span> | All rights
         reserved.
       </div>
-    </section>
+    </footer>
   );
 }
