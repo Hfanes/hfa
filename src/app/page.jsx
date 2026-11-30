@@ -1,7 +1,6 @@
 import About from "@/components/sections/About";
 import Projects from "@/components/sections/Projects";
 import Hero from "@/components/sections/Hero";
-import Contact from "@/components/sections/Contact";
 
 export const metadata = {
   alternates: {
@@ -19,7 +18,6 @@ export default function Home() {
         <Hero />
         <About />
         <Projects />
-        <Contact />
       </main>
     </div>
   );
