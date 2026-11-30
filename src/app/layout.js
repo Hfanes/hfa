@@ -48,9 +48,6 @@ export const metadata = {
   ],
   description:
     "Full-stack web developer specializing in modern JavaScript and Java frameworks, backend APIs, and responsive design.",
-  alternates: {
-    canonical: "/",
-  },
   robots: {
     index: true,
     follow: true,
