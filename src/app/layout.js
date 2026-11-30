@@ -3,11 +3,12 @@ import MobileNavbar from "@/components/layout/MobileNavbar";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/sections/Footer";
 import JsonLd from "@/components/seo/JsonLd";
+import CommandPalette from "@/components/ui/CommandPalette";
 import CustomCursor from "@/components/ui/CustomCursor";
 import ScrollToTopButton from "@/components/ui/ScrollToTopButton";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { JetBrains_Mono, VT323 } from "next/font/google";
+import { JetBrains_Mono } from "next/font/google";
 import ThemeProvider from "./contexts/ThemeProvider";
 import "./globals.css";
 
@@ -15,12 +16,6 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   weight: "700",
   variable: "--font-jetbrains",
-});
-
-const vt323 = VT323({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-vt323",
 });
 
 export const metadata = {
@@ -48,9 +43,6 @@ export const metadata = {
   ],
   description:
     "Full-stack web developer specializing in modern JavaScript and Java frameworks, backend APIs, and responsive design.",
-  alternates: {
-    canonical: "/",
-  },
   robots: {
     index: true,
     follow: true,
@@ -113,9 +105,10 @@ export default function RootLayout({ children }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className={`${jetbrainsMono.variable} ${vt323.variable} `}>
+      <body className={jetbrainsMono.variable}>
         <ThemeProvider>
           <CustomCursor />
+          <CommandPalette />
           <MobileNavbar />
           <div className="hidden lg:block">
             <Navbar />

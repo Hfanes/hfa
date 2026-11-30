@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Make dark: utilities follow the .dark class (set by the theme toggle)
+   instead of the operating system setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #f4f4f5;
   --foreground: #18181b;
@@ -29,8 +33,5 @@ body {
 @layer utilities {
   .c-space {
     @apply sm:px-16 px-6;
-  }
-  .animate-margin {
-    transition: margin-right 2s ease; /* Change 0.5s to your desired speed */
   }
 }

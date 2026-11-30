@@ -1,36 +1,40 @@
-"use client";
-import React, { useEffect, useState } from "react";
 import { FaReact, FaJava, FaPython } from "react-icons/fa";
 import { IoLogoJavascript } from "react-icons/io";
 import { TbBrandCSharp } from "react-icons/tb";
 import { DiMsqlServer } from "react-icons/di";
 import { SiPostgresql, SiDotnet } from "react-icons/si";
 import { BiLogoSpringBoot } from "react-icons/bi";
-import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 
-const techItems = [
-  { label: "Javascript", icon: <IoLogoJavascript /> },
-  { label: "Java", icon: <FaJava /> },
-  { label: "C#", icon: <TbBrandCSharp /> },
-  { label: "Python", icon: <FaPython /> },
-  { label: "React", icon: <FaReact /> },
-  { label: "MS SQL", icon: <DiMsqlServer /> },
-  { label: "PostgreSQL", icon: <SiPostgresql /> },
-  { label: ".NET", icon: <SiDotnet /> },
-  { label: "Spring Boot", icon: <BiLogoSpringBoot /> },
+// Grouped by layer. Same items and icons as before, only reorganised.
+const techGroups = [
+  {
+    label: "frontend",
+    items: [
+      { label: "React", icon: <FaReact /> },
+      { label: "Javascript", icon: <IoLogoJavascript /> },
+    ],
+  },
+  {
+    label: "backend",
+    items: [
+      { label: "Java", icon: <FaJava /> },
+      { label: "Spring Boot", icon: <BiLogoSpringBoot /> },
+      { label: "C#", icon: <TbBrandCSharp /> },
+      { label: ".NET", icon: <SiDotnet /> },
+      { label: "Python", icon: <FaPython /> },
+    ],
+  },
+  {
+    label: "data",
+    items: [
+      { label: "PostgreSQL", icon: <SiPostgresql /> },
+      { label: "MS SQL", icon: <DiMsqlServer /> },
+    ],
+  },
 ];
 
 export default function About() {
-  const helloItems = ["Hi,", "Hallo,", "Olá,", "Hola,", "Bonjour,", "Ciao,"];
-  const [currentIndex, setCurrentIndex] = useState(0);
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentIndex((prevIndex) => (prevIndex + 1) % helloItems.length);
-    }, 2000);
-
-    return () => clearInterval(interval);
-  }, [helloItems.length]);
   return (
     <section
       id="about"
@@ -71,14 +75,27 @@ export default function About() {
           <span className="text-brightPurple">/ </span>
           Tech Stack:
         </h3>
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 text-center font-semibold ">
-          {techItems.map((item, index) => (
-            <div key={index} className="flex flex-col items-center gap-1">
-              <div>{item.label}</div>
-              <div>{item.icon}</div>
+        <dl className="w-full">
+          {techGroups.map((group) => (
+            <div
+              key={group.label}
+              className="grid gap-2 sm:grid-cols-[120px_1fr] sm:items-center border-b border-zinc-300 dark:border-zinc-700 py-3"
+            >
+              <dt className="font-bold text-brightPurple">{group.label}</dt>
+              <dd className="flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <span
+                    key={item.label}
+                    className="inline-flex items-center gap-2 border-2 border-whitetheme px-2 py-1 text-sm font-semibold"
+                  >
+                    {item.icon}
+                    {item.label}
+                  </span>
+                ))}
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );

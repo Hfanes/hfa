@@ -5,6 +5,8 @@ import { FaXTwitter } from "react-icons/fa6";
 import { IoMdMail } from "react-icons/io";
 import React from "react";
 import ThemeToggle from "../ui/ThemeToggle";
+import { EMAIL_HREF } from "@/constants/index";
+import { OPEN_EVENT } from "../ui/CommandPalette";
 
 export default function LeftNavbar({ variant = "desktop" }) {
   const isMobile = variant === "mobile";
@@ -13,7 +15,7 @@ export default function LeftNavbar({ variant = "desktop" }) {
     <nav className={isMobile ? "" : "fixed top-8 left-8 p-3 z-[100]"}>
       <div
         className={`flex items-center justify-center gap-4 default-cursor ${
-          isMobile ? "" : "sm:flex-col"
+          isMobile ? "" : "flex-col"
         }`}
       >
         <ThemeToggle />
@@ -46,12 +48,22 @@ export default function LeftNavbar({ variant = "desktop" }) {
         </a>
         <a
           className="cursor-pointer transition-transform duration-300 hover:scale-110"
-          href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#97;&#110;&#101;&#115;&#102;&#104;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;&#10;"
-          rel="noopener noreferrer"
+          href={EMAIL_HREF}
           aria-label="Send me an email"
         >
           <IoMdMail size={24} />
         </a>
+        {/* Keyboard users open it with ⌘K / Ctrl K; this button shows it exists. */}
+        {!isMobile && (
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}
+            aria-label="Open command palette"
+            className="cursor-pointer border-2 border-current px-1 text-xs transition-transform duration-300 hover:scale-110"
+          >
+            ⌘K
+          </button>
+        )}
       </div>
     </nav>
   );
