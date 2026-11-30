@@ -7,7 +7,7 @@ export default function Hero() {
   return (
     <section
       id="/"
-      className="c-space min-h-screen w-full flex flex-col items-center justify-center"
+      className="c-space min-h-screen w-full flex flex-col items-center justify-center pt-24 lg:pt-0"
     >
       <div className="flex flex-col items-center gap-y-10 w-full">
         <Image
