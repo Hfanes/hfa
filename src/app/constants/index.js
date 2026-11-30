@@ -3,6 +3,8 @@ import { SiPostgresql, SiJsonwebtokens, SiTauri } from "react-icons/si";
 import { BiLogoSpringBoot } from "react-icons/bi";
 import { RiNextjsFill, RiSupabaseFill } from "react-icons/ri";
 
+export const EMAIL_HREF = "mailto:anesfh@gmail.com";
+
 export const myProjects = [
   {
     title: "Treinante",

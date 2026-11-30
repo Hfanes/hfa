@@ -1,6 +1,7 @@
 import Button from "@/components/ui/Button";
 import RotatingGreeting from "@/components/ui/RotatingGreeting";
 import Image from "next/image";
+import { EMAIL_HREF } from "@/constants/index";
 
 export default function Hero() {
   return (
@@ -30,9 +31,7 @@ export default function Hero() {
         <div className="flex gap-0">
           <Button fillColor="bg-brightPurple" bgColor="bg-accentYellow">
             <a
-              href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#97;&#110;&#101;&#115;&#102;&#104;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;&#10;"
-              target="_blank"
-              rel="noopener noreferrer"
+              href={EMAIL_HREF}
               aria-label="Send me an email"
             >
               Contact Me!
