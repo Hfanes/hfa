@@ -1,20 +1,8 @@
-"use client";
 import Button from "@/components/ui/Button";
-import { AnimatePresence, motion } from "framer-motion";
+import RotatingGreeting from "@/components/ui/RotatingGreeting";
 import Image from "next/image";
-import { useEffect, useState } from "react";
 
 export default function Hero() {
-  const helloItems = ["Hi,", "Hallo,", "Olá,", "Hola,", "Bonjour,", "Ciao,"];
-  const [currentIndex, setCurrentIndex] = useState(0);
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentIndex((prevIndex) => (prevIndex + 1) % helloItems.length);
-    }, 2000);
-
-    return () => clearInterval(interval);
-  }, [helloItems.length]);
-
   return (
     <section
       id="/"
@@ -30,20 +18,7 @@ export default function Hero() {
           className="w-42 h-42 aspect-auto"
         />
         <h1 className="text-2xl sm:text-3xl md:text-4xl xl:text-5xl font-bold">
-          <span className="text-brightPurple">
-            <AnimatePresence mode="wait">
-              <motion.span
-                key={currentIndex}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.5 }}
-                className="w-full text-center"
-              >
-                {helloItems[currentIndex]}
-              </motion.span>
-            </AnimatePresence>
-          </span>
+          <RotatingGreeting />
         </h1>
         <h2 className="text-xl sm:text-2xl md:text-3xl xl:text-4xl mt-[-20px]">
           I'm Hugo
