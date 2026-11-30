@@ -14,7 +14,7 @@ export default function LeftNavbar({ variant = "desktop" }) {
     <nav className={isMobile ? "" : "fixed top-8 left-8 p-3 z-[100]"}>
       <div
         className={`flex items-center justify-center gap-4 default-cursor ${
-          isMobile ? "" : "sm:flex-col"
+          isMobile ? "" : "flex-col"
         }`}
       >
         <ThemeToggle />

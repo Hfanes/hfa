@@ -1,40 +1,17 @@
 "use client";
 
 import { useState, useCallback, useEffect } from "react";
-import { Menu, X } from "lucide-react";
 import ExpansionFill from "@/components/ui/ExpansionFill";
-import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { navItems, scrollToSection } from "./navItems";
 
-const navItems = [
-  { label: "Home", href: "/", color: "bg-deepBlue" },
-  { label: "About", href: "/#about", color: "bg-deepPurple" },
-  { label: "Projects", href: "/#projects", color: "bg-accentYellow" },
-  { label: "Contact", href: "/#contact", color: "bg-brightPurple" },
-];
-
-export default function Navbar({ variant = "desktop" }) {
+export default function Navbar() {
   const pathname = usePathname();
-  const isMobileVariant = variant === "mobile";
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [expansionStates, setExpansionStates] = useState({});
-  const [cascadeStates, setCascadeStates] = useState({});
   const [navbarExpanded, setNavbarExpanded] = useState(false);
   const [navbarCollapsedAtTop, setNavbarCollapsedAtTop] = useState(false);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(max-width: 1024px)");
-
-    const updateMobile = () => setIsMobile(mediaQuery.matches);
-
-    updateMobile();
-    mediaQuery.addEventListener("change", updateMobile);
-
-    return () => mediaQuery.removeEventListener("change", updateMobile);
-  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -69,13 +46,11 @@ export default function Navbar({ variant = "desktop" }) {
 
   const handleMouseEnter = useCallback(
     (index, event) => {
-      if (isMobile) return;
-
       const element = event.currentTarget;
       const { relativeX, relativeY } = getRelativePosition(
         element,
         event.clientX,
-        event.clientY
+        event.clientY,
       );
 
       // If navbar is collapsed and not yet expanded, expand it first
@@ -94,18 +69,16 @@ export default function Navbar({ variant = "desktop" }) {
         },
       }));
     },
-    [getRelativePosition, isMobile, isScrolled, navbarExpanded]
+    [getRelativePosition, isScrolled, navbarExpanded],
   );
 
   const handleMouseLeave = useCallback(
     (index, event) => {
-      if (isMobile) return;
-
       const element = event.currentTarget;
       const { relativeX, relativeY } = getRelativePosition(
         element,
         event.clientX,
-        event.clientY
+        event.clientY,
       );
 
       setExpansionStates((prev) => ({
@@ -120,256 +93,94 @@ export default function Navbar({ variant = "desktop" }) {
         },
       }));
     },
-    [getRelativePosition, isMobile]
+    [getRelativePosition],
   );
 
-  const toggleMobileMenu = () => {
-    if (mobileMenuOpen) {
-      // Close animation - collapse to circles
-      navItems.forEach((_, index) => {
-        setTimeout(() => {
-          setCascadeStates((prev) => ({
-            ...prev,
-            [index]: { isCollapsing: true },
-          }));
-        }, index * 100);
-      });
-
-      setTimeout(() => {
-        setMobileMenuOpen(false);
-        setCascadeStates({});
-      }, navItems.length * 100 + 300);
-    } else {
-      // Open animation - expand from circles
-      setMobileMenuOpen(true);
-      navItems.forEach((_, index) => {
-        setTimeout(() => {
-          setCascadeStates((prev) => ({
-            ...prev,
-            [index]: { isExpanding: true },
-          }));
-        }, index * 150);
-      });
-    }
-  };
-
-  const handleNavClick = (item, event) => {
-    if (pathname !== "/") {
-      if (mobileMenuOpen) toggleMobileMenu();
-      return;
-    }
-
-    if (item.href === "/") {
-      event.preventDefault();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      if (mobileMenuOpen) toggleMobileMenu();
-    } else if (item.href.startsWith("/#")) {
-      event.preventDefault();
-      const elementId = item.href.substring(2);
-      const element = document.getElementById(elementId);
-      if (element) {
-        element.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
-      }
-      if (mobileMenuOpen) toggleMobileMenu();
-    }
-  };
-
   const handleNavbarMouseEnter = useCallback(() => {
-    if (!isMobile) {
-      if (!isScrolled && navbarCollapsedAtTop) {
-        setNavbarCollapsedAtTop(false);
-      }
+    if (!isScrolled && navbarCollapsedAtTop) {
+      setNavbarCollapsedAtTop(false);
     }
-  }, [isMobile, isScrolled, navbarCollapsedAtTop]);
+  }, [isScrolled, navbarCollapsedAtTop]);
 
   const handleNavbarMouseLeave = useCallback(() => {
-    if (!isMobile) {
-      if (!isScrolled) {
-        setNavbarCollapsedAtTop(true);
-      } else {
-        setNavbarExpanded(false);
-      }
+    if (!isScrolled) {
+      setNavbarCollapsedAtTop(true);
+    } else {
+      setNavbarExpanded(false);
     }
-  }, [isMobile, isScrolled]);
+  }, [isScrolled]);
+
+  // Same for every item, so it is computed once instead of inside the map.
+  const shouldBeExpanded =
+    (isScrolled && navbarExpanded) || (!isScrolled && !navbarCollapsedAtTop);
 
   return (
-    <>
-      {/* Mobile */}
-      {isMobileVariant || isMobile ? (
-        <div>
-          {/* Mobile Menu Button */}
-          <motion.button
-            aria-label="Toggle mobile"
-            onClick={toggleMobileMenu}
-            className={
-              isMobileVariant
-                ? "p-3 transition-transform duration-300"
-                : "fixed top-8 right-8 z-50 p-3 transition-transform duration-300"
-            }
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              {mobileMenuOpen ? (
-                <motion.div
-                  key="close"
-                  initial={{ rotate: -90, opacity: 0, scale: 0.5 }}
-                  animate={{ rotate: 0, opacity: 1, scale: 1 }}
-                  exit={{ rotate: 90, opacity: 0, scale: 0.5 }}
-                  transition={{ duration: 0.4, ease: "easeInOut" }}
-                  className="text-white"
+    <nav
+      className="fixed top-8 right-8 z-50 transition-transform duration-500 ease-out"
+      onMouseEnter={handleNavbarMouseEnter}
+      onMouseLeave={handleNavbarMouseLeave}
+    >
+      <ul className="flex flex-col space-y-3 items-end">
+        {navItems.map((item, index) => {
+          const expansionState = expansionStates[index];
+          const isActive = expansionState?.isActive || false;
+          const scale = expansionState?.scale || 0;
+          const isContracting = expansionState?.isContracting || false;
+
+          const currentOriginX = isContracting
+            ? (expansionState?.exitX ?? expansionState?.originX ?? 0.5)
+            : (expansionState?.originX ?? 0.5);
+          const currentOriginY = isContracting
+            ? (expansionState?.exitY ?? expansionState?.originY ?? 0.5)
+            : (expansionState?.originY ?? 0.5);
+
+          return (
+            <li key={item.label} className="relative self-end">
+              <Link
+                scroll={false}
+                href={item.href}
+                onClick={(e) => scrollToSection(item.href, pathname, e)}
+                className={`
+                    relative flex items-center justify-center overflow-hidden
+                    transition-[width,height,padding,transform] duration-500 ease-out cursor-none
+                    ${shouldBeExpanded ? "px-6" : ""}
+                    ${item.color}
+                    transform hover:scale-110
+                  `}
+                style={{
+                  width: shouldBeExpanded
+                    ? `${Math.max(item.label.length * 10 + 16, 80)}px`
+                    : "42px",
+                  height: "42px",
+                }}
+                onMouseEnter={(e) => handleMouseEnter(index, e)}
+                onMouseLeave={(e) => handleMouseLeave(index, e)}
+              >
+                {/* Black expansion fill */}
+                <ExpansionFill
+                  isActive={isActive}
+                  scale={scale}
+                  originX={currentOriginX}
+                  originY={currentOriginY}
+                  fillColor="bg-black"
+                />
+
+                {/* The label is always in the HTML so the link keeps its name for
+                    screen readers; when collapsed it is only hidden visually (sr-only). */}
+                <span
+                  className={
+                    shouldBeExpanded
+                      ? "text-white font-bold text-lg whitespace-nowrap relative z-10"
+                      : "sr-only"
+                  }
                 >
-                  <X size={26} />
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="open"
-                  initial={{ rotate: 90, opacity: 0, scale: 0.5 }}
-                  animate={{ rotate: 0, opacity: 1, scale: 1 }}
-                  exit={{ rotate: -90, opacity: 0, scale: 0.5 }}
-                  transition={{ duration: 0.4, ease: "easeInOut" }}
-                  className="text-white"
-                >
-                  <Menu size={26} />
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </motion.button>
-
-          {/* Mobile Menu */}
-          {mobileMenuOpen && (
-            <nav
-              className={
-                isMobileVariant ? "fixed top-20 right-5 z-[90]" : "fixed top-24 right-8 z-40"
-              }
-            >
-              <ul className="flex flex-col space-y-4 items-end">
-                {navItems.map((item, index) => {
-                  const cascadeState = cascadeStates[index];
-                  const isExpanding = cascadeState?.isExpanding;
-                  const isCollapsing = cascadeState?.isCollapsing;
-
-                  return (
-                    <li key={index} className="relative self-end">
-                      <Link
-                        href={item.href}
-                        scroll={false}
-                        onClick={(e) => handleNavClick(item, e)}
-                        className={`
-                          relative flex items-center justify-center overflow-hidden
-                          transition-[width,height,padding,transform] duration-500 ease-out cursor-none
-                          text-white
-                          ${isExpanding ? "h-12 px-6" : "h-12"}
-                          ${isCollapsing ? "h-12" : ""}
-                          ${item.color}
-                          transform ${isExpanding ? "scale-100" : "scale-0"}
-                          ${isCollapsing ? "scale-0" : ""}
-                        `}
-                        style={{
-                          width: `${Math.max(item.label.length * +12, 80)}px`,
-                          animationDelay: `${index * 150}ms`,
-                          animationFillMode: "forwards",
-                        }}
-                      >
-                        <span
-                          className={`
-                            font-bold text-sm whitespace-nowrap
-                            transition-[opacity,transform] duration-300
-                            ${
-                              isExpanding
-                                ? "opacity-100 translate-x-0"
-                                : "opacity-0 -translate-x-4"
-                            }
-                          `}
-                        >
-                          {item.label}
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </nav>
-          )}
-        </div>
-      ) : (
-        //DESKTOP
-        <nav
-          className="fixed top-8 right-8 z-50 transition-transform duration-500 ease-out"
-          onMouseEnter={handleNavbarMouseEnter}
-          onMouseLeave={handleNavbarMouseLeave}
-        >
-          <ul className="flex flex-col space-y-3 items-end">
-            {navItems.map((item, index) => {
-              const expansionState = expansionStates[index];
-              const isActive = expansionState?.isActive || false;
-              const scale = expansionState?.scale || 0;
-              const isContracting = expansionState?.isContracting || false;
-
-              const currentOriginX = isContracting
-                ? expansionState?.exitX ?? expansionState?.originX ?? 0.5
-                : expansionState?.originX ?? 0.5;
-              const currentOriginY = isContracting
-                ? expansionState?.exitY ?? expansionState?.originY ?? 0.5
-                : expansionState?.originY ?? 0.5;
-
-              // Determine if this element should be expanded or collapsed
-              const shouldBeExpanded =
-                (isScrolled && navbarExpanded) ||
-                (!isScrolled && !navbarCollapsedAtTop);
-
-              return (
-                <li key={item.label} className="relative self-end">
-                  <Link
-                    scroll={false}
-                    href={item.href}
-                    onClick={(e) => handleNavClick(item, e)}
-                    className={`
-                        relative flex items-center justify-center overflow-hidden
-                        transition-[width,height,padding,transform] duration-500 ease-out cursor-none 
-                        ${shouldBeExpanded ? "h-12 px-6" : "h-12"}
-                        ${item.color}
-                        transform hover:scale-110 
-                      `}
-                    style={{
-                      width: shouldBeExpanded
-                        ? `${Math.max(item.label.length * 10 + 16, 80)}px`
-                        : "42px",
-                      height: "42px",
-                    }}
-                    onMouseEnter={(e) => handleMouseEnter(index, e)}
-                    onMouseLeave={(e) => handleMouseLeave(index, e)}
-                  >
-                    {/* Black expansion fill */}
-                    <ExpansionFill
-                      isActive={isActive}
-                      scale={scale}
-                      originX={currentOriginX}
-                      originY={currentOriginY}
-                      fillColor="bg-black"
-                    />
-
-                    {/* Only show icon and text when expanded */}
-                    {shouldBeExpanded && (
-                      <>
-                        <span
-                          className={`
-                            text-white font-bold text-lg whitespace-nowrap relative z-10
-                            transition-[opacity,transform] duration-500 opacity-100 translate-x-0
-                          `}
-                        >
-                          {item.label}
-                        </span>
-                      </>
-                    )}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-      )}
-    </>
+                  {item.label}
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   );
 }
