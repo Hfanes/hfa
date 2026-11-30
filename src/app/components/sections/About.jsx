@@ -1,12 +1,9 @@
-"use client";
-import React, { useEffect, useState } from "react";
 import { FaReact, FaJava, FaPython } from "react-icons/fa";
 import { IoLogoJavascript } from "react-icons/io";
 import { TbBrandCSharp } from "react-icons/tb";
 import { DiMsqlServer } from "react-icons/di";
 import { SiPostgresql, SiDotnet } from "react-icons/si";
 import { BiLogoSpringBoot } from "react-icons/bi";
-import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 
 const techItems = [
@@ -22,15 +19,6 @@ const techItems = [
 ];
 
 export default function About() {
-  const helloItems = ["Hi,", "Hallo,", "Olá,", "Hola,", "Bonjour,", "Ciao,"];
-  const [currentIndex, setCurrentIndex] = useState(0);
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentIndex((prevIndex) => (prevIndex + 1) % helloItems.length);
-    }, 2000);
-
-    return () => clearInterval(interval);
-  }, [helloItems.length]);
   return (
     <section
       id="about"
@@ -72,8 +60,8 @@ export default function About() {
           Tech Stack:
         </h3>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 text-center font-semibold ">
-          {techItems.map((item, index) => (
-            <div key={index} className="flex flex-col items-center gap-1">
+          {techItems.map((item) => (
+            <div key={item.label} className="flex flex-col items-center gap-1">
               <div>{item.label}</div>
               <div>{item.icon}</div>
             </div>
