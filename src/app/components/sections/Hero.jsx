@@ -7,24 +7,31 @@ export default function Hero() {
   return (
     <section
       id="/"
-      className="c-space min-h-screen w-full flex flex-col items-center justify-center pt-24 lg:pt-0"
+      // Not full height: the start of About shows below the fold, so it is
+      // clear the page keeps going.
+      className="c-space w-full flex flex-col items-center pt-24 pb-8 lg:pt-16"
     >
-      <div className="flex flex-col items-center gap-y-10 w-full">
+      <div className="flex flex-col items-center gap-y-6 w-full text-center">
         <Image
           src="/images/yellow_hfa.webp"
           alt="hfa logo"
-          width={168}
-          height={168}
+          width={112}
+          height={112}
           priority
-          className="w-42 h-42 aspect-auto"
+          className="w-28 h-28 aspect-auto"
         />
-        <h1 className="text-2xl sm:text-3xl md:text-4xl xl:text-5xl font-bold">
-          <RotatingGreeting />
+        {/* Availability first: it is what a recruiter looks for. */}
+        <p className="inline-flex items-center gap-2 rounded-full border border-zinc-300 dark:border-zinc-700 px-4 py-1 text-xs sm:text-sm">
+          <span
+            aria-hidden="true"
+            className="h-2 w-2 rounded-full bg-green-500 ring-3 ring-green-500/30"
+          />
+          Open to full-time roles · Portugal
+        </p>
+        <h1 className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-bold tracking-tight">
+          <RotatingGreeting /> I&apos;m Hugo.
         </h1>
-        <h2 className="text-xl sm:text-2xl md:text-3xl xl:text-4xl mt-[-20px]">
-          I&apos;m Hugo
-        </h2>
-        <p className="text-lg sm:text-xl md:text-2xl text-center max-w-2xl">
+        <p className="text-base sm:text-lg md:text-xl max-w-2xl text-zinc-600 dark:text-zinc-400">
           Full-Stack Developer passionate about creating products and bringing
           ideas to life through code.
         </p>
@@ -34,7 +41,7 @@ export default function Hero() {
             fillColor="bg-brightPurple"
             bgColor="bg-accentYellow"
           >
-            Contact Me!
+            Contact me
           </Button>
           <Button
             href="/Hugo_Anes_Resume.pdf"
