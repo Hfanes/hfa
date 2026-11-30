@@ -29,23 +29,21 @@ export default function Hero() {
           ideas to life through code.
         </p>
         <div className="flex gap-0">
-          <Button fillColor="bg-brightPurple" bgColor="bg-accentYellow">
-            <a
-              href={EMAIL_HREF}
-              aria-label="Send me an email"
-            >
-              Contact Me!
-            </a>
+          <Button
+            href={EMAIL_HREF}
+            fillColor="bg-brightPurple"
+            bgColor="bg-accentYellow"
+          >
+            Contact Me!
           </Button>
-          <Button fillColor="bg-accentYellow" bgColor="bg-brightPurple">
-            <a
-              href="/Hugo_Anes_Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Download my CV"
-            >
-              Download CV
-            </a>
+          <Button
+            href="/Hugo_Anes_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            fillColor="bg-accentYellow"
+            bgColor="bg-brightPurple"
+          >
+            Download CV
           </Button>
         </div>
       </div>

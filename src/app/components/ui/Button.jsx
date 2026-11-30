@@ -71,9 +71,11 @@ export default function Button({
       //To change cursor color
       data-cursor-color={FillColor}
     >
-      <button
+      {/* Rendered as a link: every use of Button navigates somewhere (mailto, CV),
+          and an <a> inside a <button> is invalid HTML. */}
+      <a
         ref={buttonRef}
-        className={`cursor-pointer border-3 border-black bg-gray-300 pb-2 transition-[padding,margin,transform,background-color] duration-100 ease-in-out active:pb-0 active:mb-2 active:translate-y-2 text-black font-bold text-sm sm:text-lg active:bg-gray-700 ${className}`}
+        className={`inline-block cursor-pointer border-3 border-black bg-gray-300 pb-2 transition-[padding,margin,transform,background-color] duration-100 ease-in-out active:pb-0 active:mb-2 active:translate-y-2 text-black font-bold text-sm sm:text-lg active:bg-gray-700 ${className}`}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
         {...props}
@@ -93,7 +95,7 @@ export default function Button({
             {children}
           </span>
         </div>
-      </button>
+      </a>
     </div>
   );
 }
