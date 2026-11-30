@@ -7,7 +7,7 @@ export default function Contact() {
         <div className="flex w-full sm:w-1/2">
           <div className="flex flex-col items-center gap-4 space-y-4 text-lg">
             <h3 className="text-lg sm:text-xl font-bold">Keep In Touch.</h3>
-            <div className="font-lg">
+            <div>
               If you want to know more about me, have a question, or just want
               to say hello, don&apos;t hesitate to contact me. I&apos;ll get back to you
               as soon as possible.

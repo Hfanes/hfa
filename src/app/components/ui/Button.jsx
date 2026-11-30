@@ -66,7 +66,7 @@ export default function Button({
 
   return (
     <div
-      className={`cursor-zone-yellow inline-flex items-center justify-center p-4`}
+      className={`inline-flex items-center justify-center p-4`}
       style={{ width: "fit-content" }}
       //To change cursor color
       data-cursor-color={FillColor}
