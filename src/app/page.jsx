@@ -14,7 +14,7 @@ export default function Home() {
       className="max-w-6xl mx-auto c-space
      transition-colors"
     >
-      <main className="flex flex-col gap-8 items-center sm:items-start">
+      <main className="flex flex-col gap-24 sm:gap-32 items-center sm:items-start">
         <Hero />
         <About />
         <Projects />

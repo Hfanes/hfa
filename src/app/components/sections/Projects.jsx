@@ -9,12 +9,12 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="c-space mt-10 w-full"
+      className="c-space w-full"
       data-cursor-color="bg-brightPurple"
     >
       <div className="flex flex-col gap-6 text-start">
         <div className="flex justify-between">
-          <h3 className="font-bold text-xl sm:text-2xl">
+          <h3 className="section-title">
             <span className="text-accentYellow">/ </span>
             projects
           </h3>

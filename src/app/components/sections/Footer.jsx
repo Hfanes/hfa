@@ -21,11 +21,11 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-20">
+    <footer className="mt-24 sm:mt-32">
       <section id="contact" className="border-t border-zinc-300 dark:border-zinc-700">
         <div className="max-w-6xl mx-auto c-space py-16 grid gap-10 md:grid-cols-2 md:items-center">
           <div>
-            <h2 className="text-4xl sm:text-5xl font-bold tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
               Let&apos;s <span className="text-accentYellow">talk!</span>
             </h2>
             <p className="mt-4 max-w-md text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
@@ -78,7 +78,8 @@ export default function Footer() {
           </div>
         </div>
       </section>
-      <p className="py-6 text-center text-xs">
+      {/* Extra bottom space on phones so the scroll-to-top button doesn't cover it. */}
+      <p className="pt-6 pb-24 sm:pb-6 text-center text-xs">
         Copyright © {year}{" "}
         <span className="text-accentYellow font-bold">hfa</span> | All rights
         reserved.

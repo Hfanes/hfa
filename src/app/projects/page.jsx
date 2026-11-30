@@ -34,7 +34,7 @@ export default function ProjectsPage() {
      transition-colors"
     >
       <div className="c-space mt-30 sm:mt-20 w-full flex flex-col gap-4 justify-center">
-        <h1>
+        <h1 className="section-title">
           <span className="text-brightPurple">/ </span>
           my projects
         </h1>

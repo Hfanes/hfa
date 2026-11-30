@@ -34,4 +34,9 @@ body {
   .c-space {
     @apply sm:px-16 px-6;
   }
+
+  /* One style for every section title ("/ projects", "/ about me", ...). */
+  .section-title {
+    @apply font-bold text-xl sm:text-2xl;
+  }
 }

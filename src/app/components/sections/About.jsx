@@ -42,11 +42,11 @@ export default function About() {
       data-cursor-color="bg-deepPurple"
     >
       <div className="flex flex-col gap-4 text-start ">
-        <h2 className="font-bold text-xl sm:text-2xl">
+        <h2 className="section-title">
           <span className="text-brightPurple">/ </span>
           about me
         </h2>
-        <div className="flex flex-col md:flex-row items-center md:items-start gap-8 mt-4 w-full">
+        <div className="flex flex-col md:flex-row items-center md:items-start gap-8 w-full">
           <div className="flex-1 space-y-4 text-sm sm:text-lg">
             <p>
               I&apos;m a full-stack developer from Portugal, actively seeking
@@ -71,9 +71,9 @@ export default function About() {
             />
           </div>
         </div>
-        <h3 className="text-lg mt-8 text-start">
+        <h3 className="section-title mt-8 text-start">
           <span className="text-brightPurple">/ </span>
-          Tech Stack:
+          tech stack
         </h3>
         <dl className="w-full">
           {techGroups.map((group) => (
