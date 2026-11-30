@@ -26,7 +26,7 @@ export default function Hero() {
             aria-hidden="true"
             className="h-2 w-2 rounded-full bg-green-500 ring-3 ring-green-500/30"
           />
-          Open to full-time roles · Portugal
+          Open to full-time roles
         </p>
         <h1 className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-bold tracking-tight">
           <RotatingGreeting /> I&apos;m Hugo.
